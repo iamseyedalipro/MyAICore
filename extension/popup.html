@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyAICore · حافظهٔ شخصی</title>
+  <link rel="stylesheet" href="popup.css"><script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header><span class="device"><i></i> همین مرورگر</span><strong dir="ltr"><img src="icon48.png" width="27" height="27" alt="">MyAICore</strong></header>
+  <nav aria-label="بخش‌ها"><button id="syncTab" aria-pressed="true">همگام‌سازی</button><button id="memoryTab" aria-pressed="false">حافظهٔ من <b id="count">۰</b></button></nav>
+  <main>
+    <section id="sync">
+      <div id="setup">
+        <h1>همگام‌سازی حافظه</h1>
+        <p>حافظهٔ سرویس را در یک چت تازه می‌خواند و کل حافظهٔ ادغام‌شده را به همان چت می‌فرستد.</p>
+        <label for="site">سرویس مقصد</label>
+        <select id="site"><option value="ChatGPT">ChatGPT</option><option value="Gemini">Gemini</option><option value="manual">سرویس دیگر (دستی)</option></select>
+        <button class="primary" id="start">سینک با ChatGPT</button>
+        <button class="text" id="manualStart">انجام دستی با کپی و جای‌گذاری</button>
+      </div>
+      <section id="activity" hidden>
+        <h2 id="stageTitle"></h2><p id="stageText" role="status"></p>
+        <div id="review" hidden>
+          <div class="choice"><small>حافظهٔ فعلی</small><p dir="auto" id="old"></p><button id="keep">همین بماند</button></div>
+          <div class="choice"><small>پاسخ تازهٔ سرویس</small><p dir="auto" id="fresh"></p><button id="replace">جایگزین شود</button></div>
+        </div>
+        <div id="manualRead" hidden>
+          <button id="copyRead">کپی پرامپت دریافت</button>
+          <label for="raw">پاسخ کامل سرویس</label><textarea id="raw" dir="auto" rows="4" placeholder="JSON"></textarea>
+          <button id="read" class="primary">ادغام با حافظه</button>
+        </div>
+        <div id="manualExport" hidden><button id="copyWrite" class="primary">کپی پیام حافظه</button><button class="text" id="sent">این بخش را ارسال کردم</button></div>
+        <button id="cancel" class="text">توقف سینک</button>
+      </section>
+    </section>
+    <section id="vault" hidden><h1>حافظهٔ من</h1><p id="empty">بعد از اولین سینک، نکته‌های ذخیره‌شده را اینجا می‌بینی.</p><ul id="rows"></ul></section>
+    <p id="feedback" aria-live="polite"></p>
+  </main>
+</body>
+</html>
