@@ -5,7 +5,7 @@ const restricted = chrome.storage.local.setAccessLevel({accessLevel: "TRUSTED_CO
 const active = job => job && !["done", "failed", "cancelled"].includes(job.stage);
 async function save(state) {
   await chrome.storage.local.set({core: state});
-  const badge = {review: "?", failed: "!", done: "✓"}[state.job?.stage] || "";
+  const badge = {opening: "…", reading: "…", export: "…", review: "?", failed: "!", done: "✓"}[state.job?.stage] || "";
   await chrome.action.setBadgeText({text: badge});
   await chrome.action.setBadgeBackgroundColor({color: state.job?.stage === "failed" ? "#8f462e" : "#166747"});
 }
@@ -37,7 +37,8 @@ function receive(state, raw) {
   job.plan = mergeFacts(state.rows, parseReply(raw), job.site, new Date().toISOString());
   job.added = job.plan.added;
   job.matched = job.plan.matched;
-  if (job.plan.conflicts.length) job.stage = "review";
+  job.kept = job.manual ? 0 : job.plan.conflicts.length;
+  if (job.manual && job.plan.conflicts.length) job.stage = "review";
   else applyMerge(state);
 }
 
@@ -58,7 +59,7 @@ async function action(state, msg, sender) {
       const next = {id: crypto.randomUUID(), stage: manual ? "manualRead" : "opening", site: msg.site,
         manual, sent: 0, added: 0, matched: 0};
       if (!manual) {
-        const tab = await chrome.tabs.create({url: "about:blank", active: true});
+        const tab = await chrome.tabs.create({url: "about:blank", active: false});
         next.tabId = tab.id;
       }
       state.job = next;

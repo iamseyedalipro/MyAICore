@@ -6,7 +6,7 @@ let state;
 let vault = false;
 let renderId;
 const descriptions = {
-  opening: ["باز کردن چت تازه", "تب سرویس را باز نگه دار."],
+  opening: ["باز کردن چت تازه", "چت در یک تب پس‌زمینه باز می‌شود."],
   reading: ["در حال دریافت حافظه", "منتظر پاسخ کامل سرویس هستیم. می‌توانی پنجرهٔ افزونه را ببندی."],
   manualRead: ["دریافت دستی", "یک چت تازه در سرویس مقصد باز کن، پرامپت را بفرست و پاسخ را اینجا بگذار."],
   review: ["کدام مورد را نگه داریم؟", "دو مقدار برای یک موضوع پیدا شد. انتخابت در حافظه و پیام برگشتی استفاده می‌شود."],
@@ -48,6 +48,7 @@ function render() {
   if (job.stage === "failed") detail = job.error;
   if (job.stage === "done") detail = number(job.added) + " نکتهٔ تازه · " + number(rows.length) +
     " نکته در مرورگر · " + number(job.sent) + " پیام ارسال‌شده";
+  if (job.stage === "done" && job.kept) detail += " · حفظ مقدار محلی در " + number(job.kept) + " اختلاف";
   if (job.stage === "export") detail = (job.manual ? "پیام را در همان چت بفرست و ارسال را ثبت کن. " : "") +
     "بخش " + number(job.sent + 1) + " از " + number(job.total);
   el("stageText").textContent = detail;
